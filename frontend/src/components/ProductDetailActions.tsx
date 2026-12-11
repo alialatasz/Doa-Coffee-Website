@@ -70,19 +70,19 @@ export default function ProductDetailActions({ product }: ProductDetailActionsPr
           <span className="block text-xs font-mono uppercase text-stone-400 mb-1.5">
             {t('detail_qty_label')}
           </span>
-          <div className="inline-flex items-center gap-3 backdrop-blur-xl bg-white/[0.04] border border-white/[0.1] rounded-xl p-1.5">
+          <div className="inline-flex items-center gap-3 liquid-subtle rounded-xl p-1.5">
             <button
               type="button"
               onClick={() => setQuantity(Math.max(1, quantity - 1))}
-              className="w-8 h-8 rounded-lg bg-stone-800/80 hover:bg-stone-700 text-stone-200 flex items-center justify-center font-mono text-sm transition"
+              className="w-8 h-8 rounded-lg bg-stone-200 dark:bg-stone-800/80 hover:bg-stone-300 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-200 flex items-center justify-center font-mono text-sm transition cursor-pointer"
             >
               -
             </button>
-            <span className="font-mono text-sm px-2 font-bold text-stone-100">{quantity}</span>
+            <span className="font-mono text-sm px-2 font-bold text-stone-900 dark:text-stone-100">{quantity}</span>
             <button
               type="button"
               onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
-              className="w-8 h-8 rounded-lg bg-stone-800/80 hover:bg-stone-700 text-stone-200 flex items-center justify-center font-mono text-sm transition"
+              className="w-8 h-8 rounded-lg bg-stone-200 dark:bg-stone-800/80 hover:bg-stone-300 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-200 flex items-center justify-center font-mono text-sm transition cursor-pointer"
             >
               +
             </button>
@@ -99,13 +99,13 @@ export default function ProductDetailActions({ product }: ProductDetailActionsPr
         </div>
       </div>
 
-      {/* Action Buttons: Add to Cart & Buy Now */}
+      {/* Action Buttons: Add to Cart & Buy Now (Liquid Glass) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
         <button
           type="button"
           onClick={handleAddToCart}
           disabled={isAdding || product.stock <= 0}
-          className="w-full backdrop-blur-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.15] text-stone-200 font-mono text-xs uppercase tracking-wider py-4 rounded-2xl transition duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full liquid-pill liquid-sheen text-stone-900 dark:text-stone-100 font-mono font-semibold text-xs uppercase tracking-wider py-4 rounded-2xl transition-transform duration-200 active:scale-[0.97] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
         >
           {isAdding ? (isId ? 'Ditambahkan ke Keranjang!' : 'Added to Cart!') : (isId ? '+ Tambah ke Keranjang' : '+ Add to Cart')}
         </button>
@@ -114,7 +114,7 @@ export default function ProductDetailActions({ product }: ProductDetailActionsPr
           type="button"
           onClick={handleBuyNow}
           disabled={product.stock <= 0}
-          className="w-full backdrop-blur-2xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 hover:border-amber-300 text-amber-300 hover:text-amber-100 shadow-[0_8px_24px_rgba(245,158,11,0.2)] font-mono font-bold text-xs uppercase tracking-wider py-4 rounded-2xl transition duration-300 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+          className="w-full liquid-amber liquid-refract liquid-sheen font-mono font-bold text-xs uppercase tracking-wider py-4 rounded-2xl disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>{isId ? 'Beli Sekarang' : 'Buy Now'} &rarr;</span>
         </button>

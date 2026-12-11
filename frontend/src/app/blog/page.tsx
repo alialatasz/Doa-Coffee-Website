@@ -70,7 +70,7 @@ export default function BlogPage() {
           {articles.map((article) => (
             <article
               key={article.id}
-              className="p-8 rounded-3xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08] dark:border-white/[0.08] hover:border-amber-500/40 transition-all duration-300"
+              className="p-8 rounded-3xl liquid-glass liquid-sheen transition-all duration-300 hover:-translate-y-0.5"
             >
               <div className="flex items-center gap-3 text-[11px] font-mono text-amber-500 uppercase tracking-wider mb-2 font-semibold">
                 <span>{article.tag}</span>

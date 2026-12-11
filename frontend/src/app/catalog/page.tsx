@@ -204,8 +204,8 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
           Gede, Jelas, Mewah dengan Frosted Glass (Glassmorphism)
         */}
         {products.length === 0 ? (
-          <div className="text-center py-24 backdrop-blur-2xl bg-white/[0.02] dark:bg-white/[0.02] light-card border border-white/[0.08] rounded-3xl">
-            <p className="text-stone-400 font-mono text-sm">Tidak ada biji kopi yang cocok dengan filter yang dipilih.</p>
+          <div className="text-center py-24 liquid-glass rounded-3xl">
+            <p className="text-stone-400 light-text-muted font-mono text-sm">Tidak ada biji kopi yang cocok dengan filter yang dipilih.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">

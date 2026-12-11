@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import CartDrawer from '@/components/CartDrawer';
+import LiquidGlassFilters from '@/components/LiquidGlassFilters';
 
 export const metadata: Metadata = {
   title: 'DOA Coffee — Specialty Coffee Roastery & E-Commerce',
@@ -44,6 +45,7 @@ export default function RootLayout({
         className="min-h-screen antialiased selection:bg-amber-500 selection:text-stone-950 transition-colors duration-300"
         suppressHydrationWarning
       >
+        <LiquidGlassFilters />
         <Navbar />
         {children}
         <CartDrawer />

@@ -71,7 +71,7 @@ export default function ContactPage() {
           
           {/* Info Card (Col 5) */}
           <div className="md:col-span-5 space-y-8">
-            <div className="p-8 rounded-3xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08] dark:border-white/[0.08] space-y-6">
+            <div className="p-8 rounded-3xl liquid-glass space-y-6">
               
               {/* Alamat & Map Preview Box */}
               <div className="pb-6 border-b border-white/5 dark:border-white/5 light:border-stone-200">
@@ -168,7 +168,7 @@ export default function ContactPage() {
           </div>
 
           {/* Contact Form (Col 7) */}
-          <div className="md:col-span-7 p-8 sm:p-10 rounded-3xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08] dark:border-white/[0.08]">
+          <div className="md:col-span-7 p-8 sm:p-10 rounded-3xl liquid-glass">
             <h2 className="font-serif text-2xl font-bold text-stone-100 dark:text-stone-100 light-text-title mb-6">
               {isId ? 'Kirim Pesan ke Tim Roaster' : 'Send a Note to Our Roasters'}
             </h2>
@@ -241,7 +241,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full backdrop-blur-2xl bg-amber-500/20 dark:bg-amber-500/25 hover:bg-amber-500/30 dark:hover:bg-amber-500/40 border border-amber-600/40 dark:border-amber-400/50 text-amber-950 dark:text-amber-200 shadow-sm dark:shadow-[0_8px_24px_rgba(245,158,11,0.2)] font-mono font-bold text-xs uppercase tracking-wider py-4 rounded-2xl transition duration-300 disabled:opacity-50 cursor-pointer"
+                  className="w-full liquid-amber liquid-refract liquid-sheen font-mono font-bold text-xs uppercase tracking-wider py-4 rounded-2xl disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting
                     ? (isId ? 'Mengirim Pesan...' : 'Sending Message...')

@@ -30,6 +30,7 @@ export default function Navbar() {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -39,45 +40,48 @@ export default function Navbar() {
   const currentTheme = mounted ? theme : 'dark';
   const currentUser = mounted ? user : null;
 
-  // Cek apakah navbar sedang berada di atas Hero Slider (Halaman Katalog, belum scroll)
+  // Di atas Hero Slider (halaman /catalog atau /, belum scroll): gradasi bersih menyatu foto
+  // Saat scroll atau di halaman konten: bermorfosis jadi Floating Liquid Pill
   const isHeroPage = pathname === '/catalog' || pathname === '/';
   const isOverHero = isHeroPage && !isScrolled;
+  const isLightSurface = !isOverHero && currentTheme === 'light';
 
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         isOverHero
-          ? 'bg-gradient-to-b from-black/85 via-black/40 to-transparent py-5 text-white'
-          : isScrolled || !isHeroPage
-            ? currentTheme === 'light'
-              ? 'bg-[#FAF8F5]/90 backdrop-blur-md border-b border-stone-200/80 shadow-sm py-3.5'
-              : 'bg-black/85 backdrop-blur-md border-b border-white/5 shadow-lg py-3.5'
-            : currentTheme === 'light'
-              ? 'bg-[#FAF8F5]/90 backdrop-blur-md border-b border-stone-200/80 shadow-sm py-3.5'
-              : 'bg-black/85 backdrop-blur-md border-b border-white/5 shadow-lg py-3.5'
+          ? 'bg-gradient-to-b from-black/85 via-black/40 to-transparent py-5 px-4 sm:px-8 lg:px-12'
+          : 'pt-3 px-3 sm:px-6 pointer-events-none'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between">
-        
+      <div
+        className={`mx-auto flex items-center justify-between transition-all duration-500 ${
+          isOverHero
+            ? 'max-w-7xl'
+            : 'pointer-events-auto max-w-6xl rounded-full px-5 sm:px-7 py-2.5 liquid-pill liquid-refract'
+        }`}
+      >
         {/* Brand Wordmark (Kiri) */}
         <Link href="/catalog" className="flex items-center gap-2 group">
-          <span className={`font-serif text-lg sm:text-2xl font-black tracking-wider transition-colors ${
-            !isOverHero && currentTheme === 'light'
-              ? 'text-stone-900 group-hover:text-amber-600'
-              : 'text-white group-hover:text-amber-400'
-          }`}>
+          <span
+            className={`font-serif text-lg sm:text-2xl font-black tracking-wider transition-colors ${
+              isLightSurface
+                ? 'text-stone-900 group-hover:text-amber-700'
+                : 'text-white group-hover:text-amber-400'
+            }`}
+          >
             DOA<span className="text-amber-500">.</span>COFFEE
           </span>
         </Link>
 
-        {/* Navigation Links Center (Converse Style - Clean & Text Only) */}
-        <nav className="hidden md:flex items-center gap-8 text-xs font-mono tracking-widest uppercase">
+        {/* Navigation Links Center */}
+        <nav className="hidden md:flex items-center gap-7 lg:gap-8 text-xs font-mono tracking-widest uppercase">
           <Link
             href="/catalog"
             className={`transition-colors duration-200 hover:text-amber-500 ${
-              pathname === '/catalog' 
-                ? 'text-amber-500 font-bold' 
-                : !isOverHero && currentTheme === 'light'
+              pathname === '/catalog'
+                ? 'text-amber-500 font-bold'
+                : isLightSurface
                   ? 'text-stone-700 hover:text-stone-950 font-medium'
                   : 'text-stone-300 hover:text-white'
             }`}
@@ -88,9 +92,9 @@ export default function Navbar() {
           <Link
             href="/about"
             className={`transition-colors duration-200 hover:text-amber-500 ${
-              pathname === '/about' 
-                ? 'text-amber-500 font-bold' 
-                : !isOverHero && currentTheme === 'light'
+              pathname === '/about'
+                ? 'text-amber-500 font-bold'
+                : isLightSurface
                   ? 'text-stone-700 hover:text-stone-950 font-medium'
                   : 'text-stone-300 hover:text-white'
             }`}
@@ -101,9 +105,9 @@ export default function Navbar() {
           <Link
             href="/blog"
             className={`transition-colors duration-200 hover:text-amber-500 ${
-              pathname === '/blog' 
-                ? 'text-amber-500 font-bold' 
-                : !isOverHero && currentTheme === 'light'
+              pathname === '/blog'
+                ? 'text-amber-500 font-bold'
+                : isLightSurface
                   ? 'text-stone-700 hover:text-stone-950 font-medium'
                   : 'text-stone-300 hover:text-white'
             }`}
@@ -114,9 +118,9 @@ export default function Navbar() {
           <Link
             href="/contact"
             className={`transition-colors duration-200 hover:text-amber-500 ${
-              pathname === '/contact' 
-                ? 'text-amber-500 font-bold' 
-                : !isOverHero && currentTheme === 'light'
+              pathname === '/contact'
+                ? 'text-amber-500 font-bold'
+                : isLightSurface
                   ? 'text-stone-700 hover:text-stone-950 font-medium'
                   : 'text-stone-300 hover:text-white'
             }`}
@@ -130,7 +134,7 @@ export default function Navbar() {
               className={`transition-colors duration-200 hover:text-amber-500 ${
                 pathname === '/admin'
                   ? 'text-amber-500 font-bold'
-                  : !isOverHero && currentTheme === 'light'
+                  : isLightSurface
                     ? 'text-stone-700 hover:text-stone-950 font-medium'
                     : 'text-stone-300 hover:text-white'
               }`}
@@ -140,17 +144,16 @@ export default function Navbar() {
           )}
         </nav>
 
-        {/* Right Side Controls: Account, Cart Icon, ID | EN & Theme Switcher */}
+        {/* Right Side Controls: Account, Cart, ID | EN, Theme */}
         <div className="flex items-center gap-3 sm:gap-5">
-          
           {/* Account / Login Control */}
           {currentUser ? (
             <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono">
               <Link
                 href={currentUser.role === 'admin' ? '/admin' : '/catalog'}
                 className={`max-w-[100px] truncate transition-colors ${
-                  !isOverHero && currentTheme === 'light'
-                    ? 'text-stone-800 hover:text-amber-600'
+                  isLightSurface
+                    ? 'text-stone-800 hover:text-amber-700'
                     : 'text-stone-200 hover:text-amber-400'
                 }`}
                 title={currentUser.email}
@@ -160,7 +163,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={logout}
-                className="text-[10px] uppercase text-stone-400 hover:text-red-400 transition-colors cursor-pointer"
+                className="text-[10px] uppercase text-stone-400 hover:text-red-500 transition-colors cursor-pointer"
               >
                 {currentLang === 'id' ? 'Keluar' : 'Out'}
               </button>
@@ -169,8 +172,8 @@ export default function Navbar() {
             <Link
               href="/login"
               className={`p-1.5 transition-colors focus:outline-none ${
-                !isOverHero && currentTheme === 'light'
-                  ? 'text-stone-800 hover:text-amber-600'
+                isLightSurface
+                  ? 'text-stone-800 hover:text-amber-700'
                   : 'text-stone-200 hover:text-amber-400'
               }`}
               aria-label={currentLang === 'id' ? 'Masuk Akun' : 'Sign In'}
@@ -186,24 +189,18 @@ export default function Navbar() {
               </svg>
             </Link>
           )}
-          
+
           {/* Minimalist Cart Icon */}
           <button
             onClick={openCart}
-            className={`relative p-1.5 transition-colors focus:outline-none ${
-              !isOverHero && currentTheme === 'light'
-                ? 'text-stone-800 hover:text-amber-600'
+            className={`relative p-1.5 transition-colors focus:outline-none cursor-pointer ${
+              isLightSurface
+                ? 'text-stone-800 hover:text-amber-700'
                 : 'text-stone-200 hover:text-amber-400'
             }`}
             aria-label="Keranjang Belanja"
           >
-            {/* Sleek Minimalist Shopping Bag SVG */}
-            <svg
-              className="w-5 h-5 sm:w-6 sm:h-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
+            <svg className="w-5 h-5 sm:w-5.5 sm:h-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -212,39 +209,40 @@ export default function Navbar() {
               />
             </svg>
 
-            {/* Badge Counter */}
             {totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 bg-amber-500 text-stone-950 font-mono font-bold text-[10px] w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full flex items-center justify-center leading-none shadow-sm">
+              <span className="absolute -top-1 -right-1 bg-amber-500 text-stone-950 font-mono font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center leading-none">
                 {totalItems}
               </span>
             )}
           </button>
 
           {/* Language Switcher: ID | EN */}
-          <div className={`flex items-center text-xs font-mono tracking-wider select-none border-l pl-3 sm:pl-4 ${
-            !isOverHero && currentTheme === 'light' ? 'border-stone-300' : 'border-white/20'
-          }`}>
+          <div
+            className={`flex items-center text-xs font-mono tracking-wider select-none border-l pl-3 sm:pl-4 ${
+              isLightSurface ? 'border-stone-300' : 'border-white/20'
+            }`}
+          >
             <button
               type="button"
               onClick={() => setLang('id')}
-              className={`transition-colors duration-150 py-1 px-1 ${
+              className={`transition-colors duration-150 py-1 px-1 cursor-pointer ${
                 currentLang === 'id'
                   ? 'text-amber-500 font-bold'
-                  : !isOverHero && currentTheme === 'light'
+                  : isLightSurface
                     ? 'text-stone-500 hover:text-stone-900 font-medium'
                     : 'text-stone-400 hover:text-white'
               }`}
             >
               ID
             </button>
-            <span className={`mx-1 ${!isOverHero && currentTheme === 'light' ? 'text-stone-400' : 'text-stone-600'}`}>|</span>
+            <span className={`mx-1 ${isLightSurface ? 'text-stone-400' : 'text-stone-600'}`}>|</span>
             <button
               type="button"
               onClick={() => setLang('en')}
-              className={`transition-colors duration-150 py-1 px-1 ${
+              className={`transition-colors duration-150 py-1 px-1 cursor-pointer ${
                 currentLang === 'en'
                   ? 'text-amber-500 font-bold'
-                  : !isOverHero && currentTheme === 'light'
+                  : isLightSurface
                     ? 'text-stone-500 hover:text-stone-900 font-medium'
                     : 'text-stone-400 hover:text-white'
               }`}
@@ -253,19 +251,18 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Theme Switcher: Letakkan di sebelah kanan ID | EN (Animasi Transisi Halus & Mewah) */}
+          {/* Theme Switcher (Animasi Putar & Skala Pegas) */}
           <button
             type="button"
             onClick={toggleTheme}
             className={`relative w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-all duration-300 focus:outline-none flex items-center justify-center active:scale-90 overflow-hidden cursor-pointer ${
-              !isOverHero && currentTheme === 'light'
-                ? 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 border border-amber-600/20 shadow-sm'
-                : 'bg-white/10 hover:bg-white/20 text-amber-400 border border-white/15 shadow-sm'
+              isLightSurface
+                ? 'bg-stone-900/[0.05] hover:bg-stone-900/[0.1] text-amber-700 border border-stone-900/10'
+                : 'bg-white/10 hover:bg-white/15 text-amber-400 border border-white/15'
             }`}
             aria-label={currentTheme === 'dark' ? 'Aktifkan Mode Terang (Light Mode)' : 'Aktifkan Mode Gelap (Dark Mode)'}
             title={currentTheme === 'dark' ? 'Mode Gelap (Klik untuk Light Mode)' : 'Mode Terang (Klik untuk Dark Mode)'}
           >
-            {/* Ikon Matahari (Light Mode) - Spin & Scale Spring Animation */}
             <div
               className={`absolute inset-0 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                 currentTheme === 'light'
@@ -284,7 +281,6 @@ export default function Navbar() {
               </svg>
             </div>
 
-            {/* Ikon Bulan (Dark Mode) - Spin & Scale Spring Animation */}
             <div
               className={`absolute inset-0 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                 currentTheme === 'dark'
@@ -301,8 +297,8 @@ export default function Navbar() {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-1.5 focus:outline-none ${
-              !isOverHero && currentTheme === 'light' ? 'text-stone-800' : 'text-stone-200'
+            className={`md:hidden p-1.5 focus:outline-none cursor-pointer ${
+              isLightSurface ? 'text-stone-800' : 'text-stone-200'
             }`}
             aria-label="Toggle Mobile Menu"
           >
@@ -314,43 +310,26 @@ export default function Navbar() {
               )}
             </svg>
           </button>
-
         </div>
       </div>
 
-      {/* Mobile Dropdown Nav Menu */}
+      {/* Mobile Floating Liquid Glass Dropdown Menu */}
       {isMobileMenuOpen && (
-        <div className={`md:hidden backdrop-blur-xl border-t px-6 py-6 mt-3 space-y-4 text-xs font-mono uppercase tracking-widest ${
-          currentTheme === 'light'
-            ? 'bg-[#FAF8F5]/98 border-stone-200 text-stone-800'
-            : 'bg-black/95 border-white/10 text-stone-200'
-        }`}>
-          <Link
-            href="/catalog"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="block hover:text-amber-500 py-1"
-          >
+        <div
+          className={`md:hidden pointer-events-auto max-w-6xl mx-auto mt-3 rounded-3xl liquid-glass px-6 py-5 space-y-3.5 text-xs font-mono uppercase tracking-widest ${
+            currentTheme === 'light' ? 'text-stone-900' : 'text-stone-200'
+          }`}
+        >
+          <Link href="/catalog" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-amber-500 py-1">
             {t('nav_catalog')}
           </Link>
-          <Link
-            href="/about"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="block hover:text-amber-500 py-1"
-          >
+          <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-amber-500 py-1">
             {t('nav_about')}
           </Link>
-          <Link
-            href="/blog"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="block hover:text-amber-500 py-1"
-          >
+          <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-amber-500 py-1">
             {t('nav_blog')}
           </Link>
-          <Link
-            href="/contact"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="block hover:text-amber-500 py-1"
-          >
+          <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-amber-500 py-1">
             {t('nav_contact')}
           </Link>
           {currentUser?.role === 'admin' && (
@@ -362,7 +341,7 @@ export default function Navbar() {
               ADMIN DASHBOARD
             </Link>
           )}
-          <div className="pt-3 border-t border-white/10">
+          <div className="pt-3 border-t border-stone-500/20">
             {currentUser ? (
               <button
                 type="button"
@@ -370,7 +349,7 @@ export default function Navbar() {
                   logout();
                   setIsMobileMenuOpen(false);
                 }}
-                className="block text-red-400 hover:text-red-300 py-1 uppercase"
+                className="block text-red-500 hover:text-red-400 py-1 uppercase cursor-pointer"
               >
                 {currentLang === 'id' ? `Keluar (${currentUser.name})` : `Logout (${currentUser.name})`}
               </button>

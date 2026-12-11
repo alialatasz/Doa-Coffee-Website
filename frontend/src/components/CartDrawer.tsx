@@ -47,19 +47,19 @@ export default function CartDrawer() {
         onClick={closeCart}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <aside className="w-screen max-w-md bg-[#14110F] border-l border-stone-800 text-[#F3EFEA] flex flex-col shadow-2xl">
+      <div className="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10 p-3">
+        <aside className="w-screen max-w-md rounded-3xl overflow-hidden liquid-glass text-stone-900 dark:text-[#F3EFEA] flex flex-col">
           {/* Header */}
-          <div className="p-6 border-b border-stone-800 flex items-center justify-between">
+          <div className="p-6 border-b border-stone-300/70 dark:border-white/10 flex items-center justify-between">
             <div>
               <h2 className="font-serif text-xl font-bold tracking-tight">Keranjang Belanja</h2>
-              <span className="text-xs text-stone-400 font-mono">
+              <span className="text-xs text-stone-500 dark:text-stone-400 font-mono">
                 {totalItems} item specialty coffee terpilih
               </span>
             </div>
             <button
               onClick={closeCart}
-              className="p-2 text-stone-400 hover:text-stone-100 hover:bg-stone-800/60 rounded-full transition"
+              className="p-2 text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 rounded-full transition cursor-pointer"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -131,10 +131,10 @@ export default function CartDrawer() {
 
           {/* Footer Subtotal & Action */}
           {items.length > 0 && (
-            <div className="p-6 border-t border-stone-800 bg-[#120F0D]">
-              <div className="flex justify-between items-center mb-2 text-xs text-stone-400 font-mono">
+            <div className="p-6 border-t border-stone-300/70 dark:border-white/10">
+              <div className="flex justify-between items-center mb-2 text-xs text-stone-600 dark:text-stone-400 font-mono">
                 <span>Subtotal Produk</span>
-                <span className="font-bold text-stone-200 text-sm">
+                <span className="font-bold text-stone-900 dark:text-stone-100 text-sm">
                   Rp {subtotal.toLocaleString('id-ID')}
                 </span>
               </div>
@@ -145,7 +145,7 @@ export default function CartDrawer() {
               <button
                 onClick={handleProceedToCheckout}
                 disabled={isValidating}
-                className="w-full bg-stone-900 hover:bg-stone-800 text-amber-300 font-mono text-xs uppercase tracking-wider py-3.5 rounded-lg border border-amber-600/40 hover:border-amber-500 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full liquid-amber liquid-refract liquid-sheen font-mono font-bold text-xs uppercase tracking-wider py-3.5 rounded-2xl flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {isValidating ? (
                   <>

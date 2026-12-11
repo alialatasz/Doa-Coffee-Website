@@ -44,9 +44,9 @@ export default function AboutPage() {
           </p>
         </section>
 
-        {/* 3 Pillars Grid (Jelas di Dark & Light Mode) */}
+        {/* 3 Pillars Grid (Liquid Glass) */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6">
-          <div className="p-6 rounded-2xl backdrop-blur-xl bg-white/80 dark:bg-white/[0.03] border border-stone-300/80 dark:border-white/[0.08] shadow-sm dark:shadow-none">
+          <div className="p-6 rounded-3xl liquid-glass liquid-sheen">
             <span className="text-amber-500 text-2xl font-serif font-bold block mb-2">01</span>
             <h3 className="font-bold text-sm text-stone-900 dark:text-stone-100 mb-1">
               {isId ? 'Sortasi Ceri 100% Merah' : '100% Selective Ripe Picking'}
@@ -58,7 +58,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl backdrop-blur-xl bg-white/80 dark:bg-white/[0.03] border border-stone-300/80 dark:border-white/[0.08] shadow-sm dark:shadow-none">
+          <div className="p-6 rounded-3xl liquid-glass liquid-sheen">
             <span className="text-amber-500 text-2xl font-serif font-bold block mb-2">02</span>
             <h3 className="font-bold text-sm text-stone-900 dark:text-stone-100 mb-1">
               {isId ? 'Micro-Lot Fermentation' : 'Micro-Lot Fermentation'}
@@ -70,7 +70,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl backdrop-blur-xl bg-white/80 dark:bg-white/[0.03] border border-stone-300/80 dark:border-white/[0.08] shadow-sm dark:shadow-none">
+          <div className="p-6 rounded-3xl liquid-glass liquid-sheen">
             <span className="text-amber-500 text-2xl font-serif font-bold block mb-2">03</span>
             <h3 className="font-bold text-sm text-stone-900 dark:text-stone-100 mb-1">
               {isId ? 'Precision Roasting' : 'Precision Roasting'}
@@ -93,7 +93,7 @@ export default function AboutPage() {
           </Link>
           <Link
             href="/contact"
-            className="bg-amber-500 hover:bg-amber-400 text-stone-950 font-mono font-bold text-xs uppercase px-5 py-3 rounded-xl transition shadow-sm"
+            className="liquid-amber liquid-refract liquid-sheen font-mono font-bold text-xs uppercase px-5 py-3 rounded-2xl"
           >
             {isId ? 'Hubungi Roastery' : 'Contact Roastery'}
           </Link>

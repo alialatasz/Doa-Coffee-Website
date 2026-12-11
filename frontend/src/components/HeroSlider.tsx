@@ -43,10 +43,10 @@ export default function HeroSlider({ products }: HeroSliderProps) {
         return (
           <div
             key={product.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-              }`}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+            }`}
           >
-            {/* Background Image dengan Smooth Ken-Burns Zoom */}
             <div
               className={`w-full h-full bg-cover bg-center transform transition-transform duration-[5500ms] ease-out ${
                 isActive ? 'scale-105' : 'scale-100'
@@ -57,44 +57,43 @@ export default function HeroSlider({ products }: HeroSliderProps) {
             />
 
             {/* Cinematic Gradient Overlays */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A09] via-black/50 to-black/70" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A09] via-black/45 to-black/65" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent" />
           </div>
         );
       })}
 
-      {/* Floating Content Layer (Responsive Editorial Layout) */}
+      {/* Floating Content Layer */}
       <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex flex-col justify-end pb-20 sm:pb-28">
         <div className="max-w-2xl">
-          {/* Origin Pill (Responsif rapi di HP) */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full backdrop-blur-xl bg-white/[0.08] border border-white/[0.15] text-amber-300 text-[10px] sm:text-xs font-mono tracking-widest uppercase mb-2.5 sm:mb-4 max-w-full truncate">
+          {/* Origin Liquid Pill */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-pill-dark liquid-refract text-amber-300 text-[10px] sm:text-xs font-mono tracking-widest uppercase mb-2.5 sm:mb-4 max-w-full truncate">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
             <span className="truncate">{t('hero_featured')} &bull; {currentProduct.origin}</span>
           </div>
 
-          {/* Product Title (Skala pas di layar HP agar tidak bertumpuk) */}
-          <h1 className="font-serif text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold text-stone-100 tracking-tight leading-[1.15]">
+          {/* Product Title */}
+          <h1 className="font-serif text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold text-stone-100 tracking-tight leading-[1.12]">
             {currentProduct.name}
           </h1>
 
           {/* Tasting Notes */}
           {currentProduct.tasting_notes && (
-            <p className="mt-1.5 sm:mt-4 text-stone-300 font-serif italic text-xs sm:text-base md:text-lg text-amber-200/90">
+            <p className="mt-1.5 sm:mt-4 font-serif italic text-xs sm:text-base md:text-lg text-amber-200/90">
               Notes: &ldquo;{currentProduct.tasting_notes}&rdquo;
             </p>
           )}
 
-          {/* Description snippet (Disembunyikan di HP sempit agar background kopi tetap lega) */}
-          <p className="hidden sm:block mt-3 text-stone-400 text-xs sm:text-sm line-clamp-2 max-w-xl leading-relaxed">
+          {/* Description snippet */}
+          <p className="hidden sm:block mt-3 text-stone-300/85 text-xs sm:text-sm line-clamp-2 max-w-xl leading-relaxed">
             {currentProduct.description}
           </p>
 
-          {/* Price & Action Buttons (Side-by-side rapi di HP, tidak bertumpuk 3 tingkat) */}
+          {/* Price & Action Buttons (Liquid Glass + Dynamic Specular Sheen, Zero Glow) */}
           <div className="mt-4 sm:mt-8 flex items-center gap-2.5 sm:gap-4 max-w-lg">
-
-            {/* Kotak Harga Frosted Glass */}
-            <div className="backdrop-blur-2xl bg-white/[0.06] border border-white/[0.15] shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] px-3.5 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl shrink-0">
-              <span className="block text-[8px] sm:text-[10px] font-mono uppercase tracking-widest text-stone-300">
+            {/* Kotak Harga Liquid Glass */}
+            <div className="liquid-pill-dark liquid-refract px-3.5 py-2.5 sm:px-5 sm:py-3 rounded-2xl shrink-0">
+              <span className="block text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-stone-300">
                 {t('hero_price_label')}
               </span>
               <span className="text-sm sm:text-xl md:text-2xl font-mono font-bold text-amber-400">
@@ -102,19 +101,19 @@ export default function HeroSlider({ products }: HeroSliderProps) {
               </span>
             </div>
 
-            {/* Kotak Oranye LIHAT DETAIL LENGKAP -> Frosted Glass Amber */}
+            {/* Tombol CTA Liquid Amber */}
             <Link
               href={`/catalog/${currentProduct.slug}`}
-              className="flex-1 sm:flex-none px-4 py-2.5 sm:px-6 sm:py-4 rounded-xl sm:rounded-2xl backdrop-blur-2xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 hover:border-amber-300 text-amber-300 hover:text-amber-100 font-bold text-[11px] sm:text-xs font-mono uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-1.5 sm:gap-2 shadow-[0_8px_32px_0_rgba(245,158,11,0.2)] hover:scale-[1.02] active:scale-95 text-center truncate"
+              className="flex-1 sm:flex-none px-4 py-3 sm:px-6 sm:py-4 rounded-2xl liquid-amber-hero liquid-refract liquid-sheen font-bold text-[11px] sm:text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-1.5 sm:gap-2 text-center truncate"
             >
               <span className="truncate">{t('hero_view_detail')}</span>
               <span>&rarr;</span>
             </Link>
 
-            {/* Tombol Jelajahi Koleksi (Ditampilkan di desktop, di HP diwakilkan oleh tombol SCROLL DOWN) */}
+            {/* Tombol Jelajahi Koleksi Liquid Glass */}
             <button
               onClick={scrollToCatalog}
-              className="hidden sm:block px-6 py-4 rounded-2xl backdrop-blur-2xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.15] hover:border-white/30 text-stone-200 text-xs font-mono uppercase tracking-wider transition-all duration-300 hover:scale-[1.02] active:scale-95"
+              className="hidden sm:block px-6 py-4 rounded-2xl liquid-pill-dark liquid-refract liquid-sheen text-stone-100 hover:text-white text-xs font-mono uppercase tracking-wider transition-transform duration-200 active:scale-[0.97] cursor-pointer"
             >
               {t('hero_explore')}
             </button>
@@ -122,19 +121,15 @@ export default function HeroSlider({ products }: HeroSliderProps) {
         </div>
       </div>
 
-      {/* 
-        BOTTOM BAR: Posisi Rapi & Bebas Tabrakan di HP dan Desktop
-        Scroll Indicator di Sisi Kiri Bawah, Indikator Slide di Sisi Kanan Bawah
-      */}
+      {/* BOTTOM BAR */}
       <div className="absolute z-20 bottom-4 sm:bottom-8 inset-x-0 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between pointer-events-none">
-
-        {/* Scroll Indicator (Kiri Bawah) */}
+        {/* Scroll Indicator */}
         <button
           type="button"
           onClick={scrollToCatalog}
-          className="pointer-events-auto text-stone-400 hover:text-amber-400 transition-colors flex items-center gap-2 text-[9px] sm:text-[10px] font-mono tracking-widest uppercase group focus:outline-none"
+          className="pointer-events-auto text-stone-400 hover:text-amber-400 transition-colors flex items-center gap-2 text-[9px] sm:text-[10px] font-mono tracking-widest uppercase group focus:outline-none cursor-pointer"
         >
-          <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-white/20 flex items-center justify-center group-hover:border-amber-400 transition">
+          <span className="w-6 h-6 rounded-full liquid-pill-dark flex items-center justify-center group-hover:border-amber-400/60 transition">
             <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
@@ -144,10 +139,8 @@ export default function HeroSlider({ products }: HeroSliderProps) {
           </span>
         </button>
 
-        {/* 
-          1. Indikator Slide Mobile: 1 Baris Elegan Anti-Wrap
-        */}
-        <div className="pointer-events-auto flex sm:hidden items-center gap-1.5 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+        {/* Mobile Liquid Capsule Slide Indicator */}
+        <div className="pointer-events-auto flex sm:hidden items-center gap-1.5 liquid-pill-dark px-3 py-1.5 rounded-full">
           <span className="text-[10px] font-mono text-amber-400 font-bold">
             {String(currentIndex + 1).padStart(2, '0')}
           </span>
@@ -162,8 +155,9 @@ export default function HeroSlider({ products }: HeroSliderProps) {
                   aria-label={`Pindah ke slide ${idx + 1}`}
                 >
                   <div
-                    className={`h-1 rounded-full transition-all duration-300 ${isActive ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/30'
-                      }`}
+                    className={`h-1 rounded-full transition-all duration-300 ${
+                      isActive ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/30'
+                    }`}
                   />
                 </button>
               );
@@ -174,9 +168,7 @@ export default function HeroSlider({ products }: HeroSliderProps) {
           </span>
         </div>
 
-        {/* 
-          2. Indikator Slide Desktop: Nomor Editorial Lengkap 01 - 08
-        */}
+        {/* Desktop Slide Numbers & Progress Bars */}
         <div className="pointer-events-auto hidden sm:flex items-center gap-2 lg:gap-3 flex-nowrap justify-end">
           {products.map((product, idx) => {
             const isActive = idx === currentIndex;
@@ -189,8 +181,9 @@ export default function HeroSlider({ products }: HeroSliderProps) {
                 aria-label={`Slide ${idx + 1}: ${product.name}`}
               >
                 <span
-                  className={`text-[10px] sm:text-[11px] font-mono transition-colors ${isActive ? 'text-amber-400 font-bold scale-105' : 'text-stone-500 hover:text-stone-300'
-                    }`}
+                  className={`text-[10px] sm:text-[11px] font-mono transition-colors ${
+                    isActive ? 'text-amber-400 font-bold' : 'text-stone-500 hover:text-stone-300'
+                  }`}
                 >
                   {formattedNum}
                 </span>
@@ -205,7 +198,6 @@ export default function HeroSlider({ products }: HeroSliderProps) {
             );
           })}
         </div>
-
       </div>
     </section>
   );

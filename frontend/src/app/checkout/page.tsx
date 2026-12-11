@@ -174,7 +174,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0C0A09] text-[#EFECE6] pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
       {/* 
         Midtrans Snap SDK Client Script
         Gunakan sandbox untuk development atau production key sesuai environment
@@ -197,7 +197,7 @@ export default function CheckoutPage() {
         </div>
 
         {/* Accordion Order Summary Khusus Layar Mobile */}
-        <div className="md:hidden mb-6 bg-[#161311] border border-stone-800 rounded-xl overflow-hidden">
+        <div className="md:hidden mb-6 liquid-glass rounded-2xl overflow-hidden">
           <button
             type="button"
             onClick={() => setIsMobileSummaryOpen(!isMobileSummaryOpen)}
@@ -377,7 +377,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={isProcessing || currentItems.length === 0}
-                className="w-full mt-8 bg-[#221B16] hover:bg-[#2C231D] text-amber-200 border border-amber-800/60 hover:border-amber-500 py-4 rounded-xl font-mono text-sm tracking-wider uppercase transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-lg"
+                className="w-full mt-8 liquid-amber liquid-refract liquid-sheen py-4 rounded-2xl font-mono font-bold text-sm tracking-wider uppercase disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 cursor-pointer"
               >
                 {isProcessing ? (
                   <>
@@ -397,8 +397,8 @@ export default function CheckoutPage() {
           {/* ============================================================== */}
           {/* AREA KANAN: STICKY ORDER SUMMARY (40% Desktop Grid Col 5)      */}
           {/* ============================================================== */}
-          <aside className="hidden md:block md:col-span-5 sticky top-8 bg-[#141210] border border-stone-800/80 rounded-2xl p-6 sm:p-7">
-            <h3 className="font-serif text-lg font-bold text-stone-100 mb-4 pb-3 border-b border-stone-800/60">
+          <aside className="hidden md:block md:col-span-5 sticky top-24 liquid-glass rounded-3xl p-6 sm:p-7">
+            <h3 className="font-serif text-lg font-bold text-stone-900 dark:text-stone-100 mb-4 pb-3 border-b border-stone-300 dark:border-white/10">
               Ringkasan Pesanan
             </h3>
 
@@ -451,7 +451,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Guarantee Badge */}
-            <div className="mt-6 p-3.5 bg-stone-900/60 rounded-xl border border-stone-800/60 text-[11px] text-stone-400 flex items-start gap-2.5">
+            <div className="mt-6 p-3.5 liquid-subtle rounded-2xl text-[11px] text-stone-600 dark:text-stone-400 flex items-start gap-2.5">
               <svg className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>

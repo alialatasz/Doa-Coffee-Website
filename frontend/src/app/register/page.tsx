@@ -90,7 +90,7 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        <div className="p-8 rounded-3xl backdrop-blur-2xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08] dark:border-white/[0.08] space-y-6">
+        <div className="p-8 rounded-3xl liquid-glass space-y-6">
           {error && (
             <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-xs font-mono text-red-500 dark:text-red-300">
               {error}
@@ -209,7 +209,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full backdrop-blur-2xl bg-amber-500/20 dark:bg-amber-500/25 hover:bg-amber-500/30 dark:hover:bg-amber-500/40 border border-amber-600/40 dark:border-amber-400/50 text-amber-950 dark:text-amber-200 font-mono font-bold text-xs uppercase tracking-wider py-4 rounded-2xl transition-all duration-300 disabled:opacity-50 cursor-pointer"
+              className="w-full liquid-amber liquid-refract liquid-sheen font-mono font-bold text-xs uppercase tracking-wider py-4 rounded-2xl disabled:opacity-50 cursor-pointer"
             >
               {isLoading
                 ? (isId ? 'Mendaftarkan Akun...' : 'Creating Account...')

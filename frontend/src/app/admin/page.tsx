@@ -339,7 +339,7 @@ export default function AdminDashboardPage() {
   if (!token || user?.role !== 'admin') {
     return (
       <div className="min-h-screen pt-36 pb-24 px-6 flex items-center justify-center">
-        <div className="max-w-md w-full p-8 rounded-3xl backdrop-blur-2xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08] text-center space-y-5">
+        <div className="max-w-md w-full p-8 rounded-3xl liquid-glass text-center space-y-5">
           <span className="text-amber-500 text-xs font-mono uppercase tracking-widest block font-semibold">
             {isId ? 'Akses Terbatas' : 'Restricted Access'}
           </span>
@@ -354,7 +354,7 @@ export default function AdminDashboardPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
             <Link
               href="/login"
-              className="px-6 py-3 rounded-2xl backdrop-blur-2xl bg-amber-500/20 dark:bg-amber-500/25 border border-amber-600/40 dark:border-amber-400/50 text-amber-950 dark:text-amber-200 font-mono font-bold text-xs uppercase tracking-wider"
+              className="px-6 py-3 rounded-2xl liquid-amber liquid-refract liquid-sheen font-mono font-bold text-xs uppercase tracking-wider"
             >
               {isId ? 'Masuk Admin' : 'Admin Sign In'}
             </Link>
@@ -410,7 +410,7 @@ export default function AdminDashboardPage() {
 
         {/* Summary KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08]">
+          <div className="p-5 rounded-2xl liquid-glass">
             <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 dark:text-stone-400 light-text-muted block">
               {isId ? 'Total Produk' : 'Total Products'}
             </span>
@@ -419,7 +419,7 @@ export default function AdminDashboardPage() {
             </span>
           </div>
 
-          <div className="p-5 rounded-2xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08]">
+          <div className="p-5 rounded-2xl liquid-glass">
             <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 dark:text-stone-400 light-text-muted block">
               {isId ? 'Total Pesanan' : 'Total Orders'}
             </span>
@@ -428,7 +428,7 @@ export default function AdminDashboardPage() {
             </span>
           </div>
 
-          <div className="p-5 rounded-2xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08]">
+          <div className="p-5 rounded-2xl liquid-glass">
             <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 dark:text-stone-400 light-text-muted block">
               {isId ? 'Pendapatan Terkonfirmasi' : 'Confirmed Revenue'}
             </span>
@@ -437,7 +437,7 @@ export default function AdminDashboardPage() {
             </span>
           </div>
 
-          <div className="p-5 rounded-2xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08]">
+          <div className="p-5 rounded-2xl liquid-glass">
             <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 dark:text-stone-400 light-text-muted block">
               {isId ? 'Pesan Kontak Baru' : 'New Contact Messages'}
             </span>
@@ -511,7 +511,7 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={openCreateProduct}
-                className="px-5 py-3 rounded-2xl backdrop-blur-2xl bg-amber-500/20 dark:bg-amber-500/25 hover:bg-amber-500/35 border border-amber-600/40 dark:border-amber-400/50 text-amber-950 dark:text-amber-200 font-mono font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+                className="px-5 py-3 rounded-2xl liquid-amber liquid-refract liquid-sheen font-mono font-bold text-xs uppercase tracking-wider cursor-pointer"
               >
                 + {isId ? 'Tambah Produk Baru' : 'Add New Product'}
               </button>
@@ -521,7 +521,7 @@ export default function AdminDashboardPage() {
             {isProductFormOpen && (
               <form
                 onSubmit={handleSaveProduct}
-                className="p-6 sm:p-8 rounded-3xl backdrop-blur-2xl bg-white/[0.04] dark:bg-white/[0.04] light-card border border-amber-500/30 space-y-5"
+                className="p-6 sm:p-8 rounded-3xl liquid-glass space-y-5"
               >
                 <div className="flex items-center justify-between border-b border-white/10 dark:border-white/10 light:border-stone-200 pb-4">
                   <h3 className="font-serif text-xl font-bold text-stone-100 dark:text-stone-100 light-text-title">
@@ -748,7 +748,7 @@ export default function AdminDashboardPage() {
             )}
 
             {/* Product List Table */}
-            <div className="overflow-x-auto rounded-3xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08]">
+            <div className="overflow-x-auto rounded-3xl liquid-glass">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-white/10 dark:border-white/10 light:border-stone-200 text-[10px] font-mono uppercase tracking-wider text-stone-400 dark:text-stone-400 light-text-muted">
@@ -824,7 +824,7 @@ export default function AdminDashboardPage() {
             </h2>
 
             {orders.length === 0 ? (
-              <div className="p-12 text-center rounded-3xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08] font-mono text-xs text-stone-400">
+              <div className="p-12 text-center rounded-3xl liquid-glass font-mono text-xs text-stone-400">
                 {isId ? 'Belum ada pesanan masuk.' : 'No orders recorded yet.'}
               </div>
             ) : (
@@ -837,7 +837,7 @@ export default function AdminDashboardPage() {
                 return (
                   <div
                     key={order.id}
-                    className="p-6 rounded-3xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08] space-y-4"
+                    className="p-6 rounded-3xl liquid-glass space-y-4"
                   >
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 dark:border-white/10 light:border-stone-200 pb-4">
                       <div>
@@ -959,14 +959,14 @@ export default function AdminDashboardPage() {
             </h2>
 
             {messages.length === 0 ? (
-              <div className="p-12 text-center rounded-3xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08] font-mono text-xs text-stone-400">
+              <div className="p-12 text-center rounded-3xl liquid-glass font-mono text-xs text-stone-400">
                 {isId ? 'Belum ada pesan kontak yang masuk.' : 'No contact messages yet.'}
               </div>
             ) : (
               messages.map((msg) => (
                 <div
                   key={msg.id}
-                  className="p-6 rounded-3xl backdrop-blur-xl bg-white/[0.03] dark:bg-white/[0.03] light-card border border-white/[0.08] space-y-3"
+                  className="p-6 rounded-3xl liquid-glass space-y-3"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
