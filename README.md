@@ -30,7 +30,7 @@
 
 <br />
 
-<img src="frontend/public/products/yellow-caturra.jpg" alt="DOA Coffee Specialty Roastery Showcase" width="820" />
+<img src="frontend/public/products/tampilan-readme.png" alt="DOA Coffee Specialty Roastery Showcase" width="820" />
 <br />
 <sub><i>Featured Micro-Lot di Hero Slider Web — Yellow Caturra Roasted Beans (Argopuro, East Java)</i></sub>
 

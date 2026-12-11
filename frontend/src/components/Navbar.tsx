@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCartStore } from '@/store/cartStore';
@@ -12,6 +12,7 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pillRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   const { getTotalItems, openCart } = useCartStore();
@@ -46,6 +47,24 @@ export default function Navbar() {
   const isOverHero = isHeroPage && !isScrolled;
   const isLightSurface = !isOverHero && currentTheme === 'light';
 
+  // Zero-rerender specular rim angle tracking on desktop Floating Liquid Pill
+  const handlePillMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isOverHero || !pillRef.current) return;
+    const rect = pillRef.current.getBoundingClientRect();
+    const offsetX = ((e.clientX - (rect.left + rect.width / 2)) / rect.width) * 100;
+    const offsetY = ((e.clientY - (rect.top + rect.height / 2)) / rect.height) * 100;
+    pillRef.current.style.setProperty('--lg-angle', `${135 + offsetX * 0.9}deg`);
+    pillRef.current.style.setProperty('--lg-pos-1', `${Math.max(12, 32 + offsetY * 0.25)}%`);
+    pillRef.current.style.setProperty('--lg-pos-2', `${Math.min(88, 68 + offsetY * 0.3)}%`);
+  };
+
+  const handlePillMouseLeave = () => {
+    if (!pillRef.current) return;
+    pillRef.current.style.setProperty('--lg-angle', '135deg');
+    pillRef.current.style.setProperty('--lg-pos-1', '32%');
+    pillRef.current.style.setProperty('--lg-pos-2', '68%');
+  };
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
@@ -55,6 +74,9 @@ export default function Navbar() {
       }`}
     >
       <div
+        ref={pillRef}
+        onMouseMove={handlePillMouseMove}
+        onMouseLeave={handlePillMouseLeave}
         className={`mx-auto flex items-center justify-between transition-all duration-500 ${
           isOverHero
             ? 'max-w-7xl'
