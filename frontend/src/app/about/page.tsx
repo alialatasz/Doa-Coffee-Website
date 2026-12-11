@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useLanguageStore } from '@/store/languageStore';
+import CoffeePageBackground from '@/components/CoffeePageBackground';
 
 export default function AboutPage() {
   const { lang } = useLanguageStore();
@@ -9,7 +10,8 @@ export default function AboutPage() {
   const isId = lang === 'id';
 
   return (
-    <div className="min-h-screen pt-32 pb-24 px-6 sm:px-12 transition-colors duration-300">
+    <div className="relative z-0 min-h-screen pt-32 pb-24 px-6 sm:px-12 transition-colors duration-300">
+      <CoffeePageBackground />
       <div className="max-w-4xl mx-auto space-y-16">
         
         {/* Header */}

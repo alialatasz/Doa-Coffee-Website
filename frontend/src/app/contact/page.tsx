@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useLanguageStore } from '@/store/languageStore';
 import { getApiUrl } from '@/lib/api';
+import CoffeePageBackground from '@/components/CoffeePageBackground';
 
 const GMAPS_URL =
   'https://www.google.com/maps?vet=10CAAQoqAOahcKEwiwgurwleKXAxUAAAAAHQAAAAAQBg..i&sca_esv=e2e56018dc726da6&client=firefox-b-d&hs=WUuq&mstk=AUtExfD15v62sa3xH-hzpwmmvlJphjIdJl-npT0yp6eT1CzCu3apWc1fQeJUHD_tDZkfgOKnchoNZvLs9x8TW63-8tUEpYnCqANuyU52p6El8z1G3yczhJ15asgs3Sovz88fMlOZaNDsg7Jxa7B6v_5XObbVcDjq5SuTB8oNYIuldBZg9g2SEMlOnaUcLI71Wy0FcqkeyI6SVbEmh3lk6cX4n-2_v-QkH-DO57k5cjZbvDvkuTE5bHzFGAr_goXpHHVu-bTw6RM6qLLI8r96aYo9wCFIZTckq2U1nDgVW1WopHwm8Q&hl=id&pvq=Cg0vZy8xMXNkNngyY25ugAEBkAEB&fvr=1&cs=1&um=1&ie=UTF-8&fb=1&gl=id&sa=X&ftid=0x2dd6dd8c8d61068d:0x1051115c84eab306';
@@ -49,7 +50,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-24 px-6 sm:px-12 transition-colors duration-300">
+    <div className="relative z-0 min-h-screen pt-32 pb-24 px-6 sm:px-12 transition-colors duration-300">
+      <CoffeePageBackground />
       <div className="max-w-5xl mx-auto space-y-14">
         
         {/* Header */}

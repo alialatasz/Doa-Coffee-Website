@@ -80,7 +80,7 @@ export default function Navbar() {
         className={`mx-auto flex items-center justify-between transition-all duration-500 ${
           isOverHero
             ? 'max-w-7xl'
-            : 'pointer-events-auto max-w-6xl rounded-full px-5 sm:px-7 py-2.5 liquid-pill liquid-refract'
+            : 'pointer-events-auto max-w-6xl rounded-full px-5 sm:px-7 py-2.5 liquid-glass'
         }`}
       >
         {/* Brand Wordmark (Kiri) */}

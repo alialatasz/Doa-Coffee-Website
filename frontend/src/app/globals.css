@@ -33,6 +33,7 @@ body {
    - Hybrid CSS + SVG optical refraction on Chromium desktop, 60fps CSS fallback
    ============================================================================ */
 
+@layer components {
 /* 1. Main Liquid Glass Surface (Cards, Panels, Modals, Drawers) */
 .liquid-glass {
   position: relative;
@@ -321,6 +322,7 @@ html.light .liquid-sheen::after {
     rgba(255, 255, 255, 0.12) 55%,
     transparent 75%
   );
+}
 }
 
 /* Legacy light-mode text helpers */
